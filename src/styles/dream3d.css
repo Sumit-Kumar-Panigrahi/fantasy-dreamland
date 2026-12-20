@@ -320,8 +320,9 @@
   pointer-events: auto;
   position: absolute;
   bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: min(calc(100% - 1.5rem), 660px);
   max-height: min(44svh, calc(100svh - 11.5rem));
   overflow-y: auto;
@@ -385,8 +386,9 @@
   pointer-events: auto;
   position: absolute;
   top: 0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: min(calc(100% - 1rem), 560px);
   padding: 0.85rem 1.4rem;
   border-radius: 22px;
@@ -1077,8 +1079,9 @@
   pointer-events: none;
   position: fixed;
   top: calc(4.7rem + env(safe-area-inset-top, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 98;
   display: inline-flex;
   align-items: center;
