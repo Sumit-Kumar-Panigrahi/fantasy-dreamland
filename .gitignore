@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Environment & local secrets
+.env
+.env.*
+
+# Logs & editor files
+npm-debug.log*
+*.log
+*.local
+.DS_Store
+

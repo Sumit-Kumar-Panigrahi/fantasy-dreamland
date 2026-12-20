@@ -1,0 +1,1383 @@
+/* ==========================================================================
+   Section & Component Styles — A Dream Beyond Wishes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Floating Editorial Navbar
+   -------------------------------------------------------------------------- */
+.dream-nav-wrapper {
+  position: fixed;
+  top: 0.95rem;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.dream-nav {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 254, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 28px -10px rgba(124, 90, 133, 0.16);
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dream-nav-wrapper.is-scrolled .dream-nav {
+  background: rgba(255, 252, 253, 0.84);
+  border-color: rgba(204, 164, 93, 0.34);
+  box-shadow: 0 12px 34px -10px rgba(124, 90, 133, 0.22);
+}
+
+.dream-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dream-nav__links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.dream-nav__link {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.24s ease, background 0.24s ease;
+}
+
+.dream-nav__link:hover {
+  color: var(--ink-primary);
+  background: rgba(250, 229, 238, 0.55);
+}
+
+.dream-nav__link.is-active {
+  color: var(--ink-primary);
+  background: linear-gradient(135deg, rgba(250, 229, 238, 0.88), rgba(246, 235, 212, 0.85));
+  box-shadow: inset 0 0 0 1px rgba(204, 164, 93, 0.32);
+}
+
+.dream-nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(204, 164, 93, 0.35);
+  background: rgba(255, 253, 254, 0.85);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.dream-nav__drawer {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0.65rem;
+  padding: 0.75rem;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dream-nav__drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dream-nav__drawer-link:hover,
+.dream-nav__drawer-link.is-active {
+  background: rgba(250, 229, 238, 0.7);
+  color: var(--ink-primary);
+}
+
+@media (max-width: 720px) {
+  .dream-nav {
+    padding: 0.55rem 0.95rem;
+  }
+  .dream-nav__brand {
+    font-size: clamp(1rem, 3.8vw, 1.18rem);
+  }
+  .dream-nav__links {
+    display: none;
+  }
+  .dream-nav__toggle {
+    display: inline-flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Section 1 — Hero Cinematic Introduction
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.2rem 1.25rem 5rem;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--pearl-white) 0%,
+    var(--blush-100) 32%,
+    var(--lavender-100) 68%,
+    var(--powder-100) 100%
+  );
+}
+
+.hero-dream-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: 0.72;
+  animation: auroraShift 18s ease-in-out infinite;
+}
+
+.hero-aurora--blush {
+  width: 55vw;
+  height: 55vw;
+  min-width: 340px;
+  min-height: 340px;
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(245, 207, 224, 0.92) 0%, transparent 72%);
+}
+
+.hero-aurora--lavender {
+  width: 52vw;
+  height: 52vw;
+  min-width: 320px;
+  min-height: 320px;
+  bottom: -14%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(220, 208, 244, 0.92) 0%, transparent 72%);
+  animation-delay: -6s;
+}
+
+.hero-aurora--powder {
+  width: 44vw;
+  height: 44vw;
+  min-width: 280px;
+  min-height: 280px;
+  top: 12%;
+  right: 12%;
+  background: radial-gradient(circle, rgba(203, 224, 246, 0.85) 0%, transparent 72%);
+  animation-delay: -11s;
+}
+
+.hero-aurora--gold {
+  width: 36vw;
+  height: 36vw;
+  min-width: 240px;
+  min-height: 240px;
+  bottom: 16%;
+  left: 22%;
+  background: radial-gradient(circle, rgba(246, 235, 212, 0.85) 0%, transparent 72%);
+  animation-delay: -3s;
+}
+
+.hero-video-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero-video--part2 {
+  z-index: 1;
+  opacity: 0;
+}
+
+.hero-video--part2.is-visible {
+  opacity: 1;
+}
+
+.hero-video--part1 {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+
+.hero-video--part1.is-fading-out {
+  opacity: 0;
+}
+
+/* Soft luminous mist scrim ensuring effortless editorial legibility over video */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 251, 253, 0.72) 0%,
+    rgba(253, 244, 248, 0.54) 44%,
+    rgba(241, 236, 251, 0.36) 100%
+  );
+}
+
+.hero-butterfly {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-butterfly--left {
+  top: 24%;
+  left: clamp(4%, 8vw, 12%);
+}
+
+.hero-butterfly--right {
+  bottom: 24%;
+  right: clamp(5%, 9vw, 13%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 780px;
+  text-align: center;
+}
+
+.hero-card {
+  padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.5rem, 4vw, 3.2rem);
+  border-radius: 36px;
+  background: rgba(255, 252, 254, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-dream-lg);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.65rem, 6.4vw, 4.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 0.25rem 0 1.15rem;
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.7);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 1.72rem);
+  font-weight: 400;
+  color: var(--ink-secondary);
+  margin: 0 0 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-sound-toggle {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 1.8rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(204, 164, 93, 0.35);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.hero-sound-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(179, 137, 65, 0.65);
+}
+
+@media (max-width: 600px) {
+  .hero-butterfly--left {
+    top: 16%;
+    left: 4%;
+    transform: scale(0.8);
+  }
+  .hero-butterfly--right {
+    bottom: 18%;
+    right: 4%;
+    transform: scale(0.8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Section 2 — Krishna's Blessings (Vrindavan Sanctuary)
+   -------------------------------------------------------------------------- */
+.krishna-section {
+  background: linear-gradient(
+    180deg,
+    var(--powder-50) 0%,
+    #f6f9fd 38%,
+    var(--pearl-mist) 75%,
+    #eaf5f6 100%
+  );
+}
+
+.krishna-sunlight {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: min(680px, 85vw);
+  height: min(680px, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 243, 211, 0.8) 0%,
+    rgba(246, 235, 212, 0.42) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.krishna-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.krishna-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 1.25rem;
+}
+
+.krishna-peacock-left {
+  position: absolute;
+  top: -10px;
+  left: clamp(0%, 4vw, 8%);
+  z-index: 3;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  animation: dreamFloat 7s ease-in-out infinite;
+}
+
+.krishna-peacock-right {
+  position: absolute;
+  top: 24px;
+  right: clamp(0%, 4vw, 8%);
+  z-index: 3;
+  transform: rotate(18deg) scaleX(-1);
+  pointer-events: none;
+  animation: dreamFloat 8s ease-in-out infinite 1.2s;
+}
+
+.krishna-arch-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.15rem 1.15rem 4.1rem;
+  border-radius: 210px 210px 32px 32px;
+  border: 1px solid rgba(204, 164, 93, 0.36);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 250, 0.86) 0%,
+    rgba(242, 248, 252, 0.78) 68%,
+    rgba(224, 241, 241, 0.8) 100%
+  );
+}
+
+.krishna-arch-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 190px 190px 20px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(204, 164, 93, 0.32);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    #fffdf7 0%,
+    #f3f7fc 48%,
+    #f9edf3 100%
+  );
+}
+
+.krishna-artwork-halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(252, 232, 179, 0.72) 0%,
+    rgba(191, 220, 248, 0.32) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.krishna-artwork {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.krishna-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.krishna-placeholder__halo {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(249, 232, 189, 0.8) 0%,
+    rgba(250, 229, 238, 0.35) 55%,
+    transparent 75%
+  );
+  animation: dreamGlowPulse 5s ease-in-out infinite;
+}
+
+.krishna-placeholder__feather,
+.krishna-placeholder__flute,
+.krishna-placeholder__text {
+  position: relative;
+  z-index: 1;
+}
+
+.krishna-placeholder__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.krishna-placeholder__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.krishna-placeholder__caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  max-width: 24ch;
+  margin: 0 auto;
+}
+
+.krishna-pond {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.krishna-pond__ripple {
+  position: absolute;
+  bottom: 14px;
+  width: 180px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(123, 178, 168, 0.45);
+  animation: pondRipple 5s ease-out infinite;
+}
+
+.krishna-pond__ripple--2 {
+  width: min(240px, 75vw);
+  height: 32px;
+  animation-delay: 2.3s;
+}
+
+.krishna-pond__lotuses {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.35rem;
+  transform: translateY(10px);
+}
+
+.krishna-lotus--side {
+  opacity: 0.9;
+  transform: translateY(4px);
+}
+
+.krishna-copy {
+  max-width: 540px;
+}
+
+.krishna-message {
+  font-size: clamp(1.06rem, 1.6vw, 1.2rem);
+  color: var(--ink-primary);
+}
+
+.krishna-flute-divider {
+  margin: 1.65rem 0 1.2rem;
+  opacity: 0.92;
+}
+
+.krishna-sanctuary-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .krishna-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .krishna-copy {
+    margin: 0 auto;
+  }
+  .krishna-message,
+  .krishna-flute-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .krishna-flute-divider svg {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .krishna-peacock-left {
+    left: -0.35rem;
+    transform: rotate(-16deg) scale(0.76);
+  }
+  .krishna-peacock-right {
+    right: -0.35rem;
+    transform: rotate(18deg) scaleX(-1) scale(0.76);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Section 3 — Birthday Wonderland
+   -------------------------------------------------------------------------- */
+.birthday-section {
+  background: linear-gradient(
+    180deg,
+    #eaf5f6 0%,
+    var(--blush-50) 35%,
+    var(--lavender-50) 80%,
+    var(--pearl-mist) 100%
+  );
+}
+
+.birthday-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.birthday-header {
+  max-width: 640px;
+  margin-bottom: clamp(2rem, 4.5vw, 3rem);
+}
+
+.birthday-subtext {
+  margin: 0 auto;
+}
+
+.birthday-stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.25rem, 4vw, 3rem);
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 253, 254, 0.78) 0%,
+    rgba(250, 232, 240, 0.62) 52%,
+    rgba(236, 228, 249, 0.66) 100%
+  );
+  overflow: hidden;
+}
+
+.wonderland-butterfly {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wonderland-butterfly--1 {
+  top: 1.5rem;
+  left: clamp(1rem, 4vw, 2.5rem);
+}
+
+.wonderland-butterfly--2 {
+  top: 2.2rem;
+  right: clamp(1rem, 4vw, 2.5rem);
+}
+
+.wonderland-floral {
+  position: absolute;
+  bottom: 0.75rem;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.wonderland-floral--left {
+  left: 1rem;
+}
+
+.wonderland-floral--right {
+  right: 1rem;
+}
+
+.wish-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cake-wrapper {
+  position: relative;
+  width: min(320px, 78vw);
+  margin: 0 auto 1.4rem;
+}
+
+.cake-glow {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 229, 168, 0.65) 0%,
+    rgba(250, 220, 232, 0.25) 60%,
+    transparent 80%
+  );
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.cake-glow.is-dimmed {
+  opacity: 0.14;
+}
+
+.cake-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 26px rgba(132, 97, 138, 0.16));
+}
+
+.birthday-controls {
+  position: relative;
+  z-index: 4;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-granted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wish-granted__message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 250, 0.86);
+  border: 1px solid rgba(204, 164, 93, 0.42);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-dream-sm);
+}
+
+@media (max-width: 560px) {
+  .wonderland-floral {
+    transform: scale(0.72);
+    bottom: 0.2rem;
+  }
+  .wonderland-floral--left {
+    left: -0.2rem;
+  }
+  .wonderland-floral--right {
+    right: -0.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Section 4 — Personal Letter from Ritesh
+   -------------------------------------------------------------------------- */
+.letter-section {
+  background: linear-gradient(
+    180deg,
+    var(--pearl-mist) 0%,
+    var(--champagne-50) 50%,
+    var(--blush-50) 100%
+  );
+}
+
+.letter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.letter-header {
+  max-width: 600px;
+  margin-bottom: clamp(2rem, 4.5vw, 3rem);
+}
+
+.letter-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 360px;
+}
+
+/* Closed Floating Envelope */
+.envelope-closed {
+  position: relative;
+  width: min(100%, 500px);
+  min-height: 310px;
+  padding: 2.5rem 2rem 2rem;
+  border-radius: 26px;
+  border: 1px solid rgba(204, 164, 93, 0.42);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 253, 252, 0.96) 0%,
+    rgba(251, 236, 243, 0.94) 55%,
+    rgba(246, 235, 212, 0.92) 100%
+  );
+  box-shadow: var(--shadow-dream-lg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  overflow: hidden;
+  animation: dreamFloat 6.5s ease-in-out infinite;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(247, 224, 235, 0.52));
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  border-bottom: 1px solid rgba(204, 164, 93, 0.28);
+  pointer-events: none;
+}
+
+.envelope-pocket-left,
+.envelope-pocket-right {
+  position: absolute;
+  bottom: 0;
+  width: 55%;
+  height: 62%;
+  background: rgba(255, 251, 253, 0.4);
+  pointer-events: none;
+}
+
+.envelope-pocket-left {
+  left: 0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(204, 164, 93, 0.16);
+}
+
+.envelope-pocket-right {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(204, 164, 93, 0.16);
+}
+
+.envelope-corner-feather {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  opacity: 0.72;
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+
+.envelope-addressee {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.4rem;
+}
+
+.envelope-addressee__to {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.envelope-addressee__from {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wax-seal {
+  position: relative;
+  z-index: 3;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 34% 32%, #f7e6bf 0%, #d4a95e 65%, #b2863b 100%);
+  color: #fffdf8;
+  box-shadow: 0 10px 24px -6px rgba(179, 137, 65, 0.55),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  transition: transform 0.28s ease;
+}
+
+.envelope-closed:hover .wax-seal {
+  transform: scale(1.08);
+}
+
+.wax-seal__ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 251, 240, 0.58);
+  display: grid;
+  place-items: center;
+}
+
+.envelope-prompt {
+  position: relative;
+  z-index: 2;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--champagne-500);
+}
+
+/* Open Stationery Letter */
+.letter-card {
+  position: relative;
+  width: min(100%, 640px);
+  padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.5rem, 4.5vw, 3.4rem);
+  border-radius: 28px;
+  border: 1px solid rgba(204, 164, 93, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 252, 0.95) 0%,
+    rgba(253, 246, 249, 0.92) 100%
+  );
+  text-align: left;
+  box-shadow: var(--shadow-dream-lg);
+}
+
+.letter-card__ornament {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.5rem;
+  opacity: 0.85;
+}
+
+.letter-card__salutation {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.55rem;
+  color: var(--champagne-500);
+  margin-bottom: 1.25rem;
+}
+
+.letter-card__body {
+  font-family: var(--font-display);
+  font-size: clamp(1.24rem, 2.2vw, 1.46rem);
+  line-height: 1.72;
+  color: var(--ink-primary);
+  margin: 0 0 2rem;
+}
+
+.letter-word {
+  opacity: 0.08;
+  transition: opacity 0.35s ease;
+}
+
+.letter-word.is-revealed {
+  opacity: 1;
+}
+
+.letter-card__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.letter-card__name {
+  font-style: italic;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.letter-card__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(204, 164, 93, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   6. Section 5 — Grand Finale
+   -------------------------------------------------------------------------- */
+.finale-section {
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    var(--blush-50) 0%,
+    var(--lavender-100) 42%,
+    var(--powder-100) 76%,
+    var(--champagne-100) 100%
+  );
+}
+
+.finale-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.finale-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.5rem;
+}
+
+.finale-card {
+  width: 100%;
+  max-width: 680px;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.5rem, 4vw, 3.2rem);
+  border-radius: 36px;
+  background: rgba(255, 252, 254, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+}
+
+.finale-butterflies {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.finale-heading {
+  font-size: clamp(2.35rem, 5vw, 3.85rem);
+}
+
+.finale-message {
+  margin: 0 auto 2rem;
+}
+
+.finale-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.finale-footer {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. 2D Fallback Enhancements: StorySection, Hero Headline, Letter Sublead & Finale Sirius
+   -------------------------------------------------------------------------- */
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.7vw, 1.95rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin: 0 0 0.65rem;
+}
+
+.story-section {
+  background: linear-gradient(
+    180deg,
+    #eaf5f6 0%,
+    var(--lavender-50) 48%,
+    var(--blush-50) 100%
+  );
+}
+
+.story-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+  text-align: center;
+}
+
+.story-header,
+.story-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-lead {
+  max-width: 54ch;
+  margin-bottom: 1.85rem;
+}
+
+.story-subheading {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.story-wishes-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.story-wish-card {
+  padding: 1.05rem 1.2rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.story-wish-card svg {
+  flex-shrink: 0;
+  margin-top: 0.28rem;
+}
+
+.story-wish-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.story-timeline {
+  width: min(100%, 760px);
+  border-left: 2px solid rgba(204, 164, 93, 0.45);
+  padding-left: 1.5rem;
+  margin-left: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.story-chapter {
+  position: relative;
+  padding: 1.25rem 1.4rem;
+  border-radius: 22px;
+}
+
+.story-chapter__dot {
+  position: absolute;
+  left: -2.12rem;
+  top: 1.35rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffaf0;
+  border: 1px solid rgba(204, 164, 93, 0.55);
+  display: grid;
+  place-items: center;
+}
+
+.story-chapter__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.story-chapter__text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.story-moments-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.story-reasons-grid {
+  width: min(100%, 780px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.85rem;
+}
+
+.letter-sublead {
+  margin: 0.45rem auto 0;
+}
+
+.letter-card__paragraphs {
+  margin-bottom: 1.6rem;
+}
+
+.letter-card__paragraphs .letter-card__body {
+  margin-bottom: 1rem;
+}
+
+.letter-card__foot {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.letter-card__footer {
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.finale-subgreet {
+  margin: -0.45rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+  color: var(--champagne-500);
+}
+
+.finale-sirius-box {
+  margin: 0 auto 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 253, 252, 0.72);
+  border: 1px solid rgba(204, 164, 93, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.finale-sirius-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--ink-primary);
+}
+
+.finale-actions {
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.finale-secret-panel {
+  margin-top: 1.45rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 252, 254, 0.88);
+  border: 1px solid rgba(204, 164, 93, 0.42);
+}
+
+.finale-secret-text {
+  margin: 0 0 0.75rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.finale-secret-question {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--ink-secondary);
+}
+
+.finale-secret-confirmed {
+  margin: 0;
+  font-weight: 500;
+  color: var(--champagne-500);
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 5.5rem 0.95rem 4.5rem;
+  }
+  .hero-card {
+    border-radius: 26px;
+    padding: 1.65rem 1.15rem;
+  }
+  .hero-sound-toggle {
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    right: 0.85rem;
+    min-height: 40px;
+  }
+  .krishna-arch-frame {
+    padding: 0.85rem 0.85rem 3.5rem;
+  }
+  .birthday-stage {
+    border-radius: 26px;
+    padding: 1.85rem 1rem;
+  }
+  .envelope-closed {
+    min-height: 260px;
+    padding: 2rem 1.25rem 1.5rem;
+  }
+  .letter-card {
+    border-radius: 22px;
+    padding: 1.65rem 1.15rem;
+  }
+  .letter-card__ornament {
+    top: 0.85rem;
+    right: 0.85rem;
+    transform: scale(0.78);
+  }
+  .story-timeline {
+    padding-left: 1.1rem;
+    margin-left: 0.2rem;
+  }
+  .story-chapter {
+    padding: 1rem 1.05rem;
+  }
+  .story-chapter__dot {
+    left: -1.72rem;
+  }
+  .finale-card {
+    border-radius: 26px;
+    padding: 1.85rem 1.15rem;
+  }
+}

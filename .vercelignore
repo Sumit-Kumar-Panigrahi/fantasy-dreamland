@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.vercel
+.env
+.env.*
+birthday.html
+birthday-original-words.md
+*.log
+
